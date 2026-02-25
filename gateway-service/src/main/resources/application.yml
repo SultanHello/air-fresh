@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: gateway-service
+
+
+  cloud:
+    gateway:
+      routes:
+        - id: auth
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/auth/**
+        - id: air
+          uri: lb://AIR-MONITORING-SERVICE
+          predicates:
+            - Path=/api/**
+server:
+  port: 8090
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8001/eureka/
+jwt:
+  secret: mySuperSecretKeyForJWT2026AlmatyKazakhstan1234567890ABCDEF
